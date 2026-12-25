@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>PRINTPULSE - Cek antrean Fotokopi Fajar Putra</title>
+    <meta
+      name="claude:search"
+      content="Prototype website PRINTPULSE untuk mahasiswa mengecek antrean Fotokopi Fajar Putra di depan Unpas Tamansari. Ada status antrean langsung, nomor antrean online, rekomendasi jam kunjungan, checklist dokumen, unggah berkas, pilihan spesifikasi cetak, rincian harga, konfirmasi pesanan, konfirmasi pembayaran manual, info layanan dan tombol WhatsApp. Mirip aplikasi pesan cetak dan antrean toko."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+<header>
+  <div><div class="logo">PRINT<i>PULSE</i></div><small>Fotokopi Fajar Putra, Unpas Tamansari</small></div>
+  <button class="ghost sm" id="theme" type="button">Mode gelap</button>
+</header>
+<main>
+  <nav class="tabs" aria-label="Menu">
+    <button type="button" data-tab="antrean" aria-pressed="true">Antrean</button>
+    <button type="button" data-tab="pesan" aria-pressed="false">Pesan cetak</button>
+    <button type="button" data-tab="info" aria-pressed="false">Info</button>
+  </nav>
+
+  <div class="view" id="v-antrean">
+    <div class="grid">
+      <section class="card live" aria-live="polite">
+        <span class="pill" id="pill"><span class="dot"></span><span id="st"></span></span>
+        <div class="big" id="n">0</div><b id="nl">orang menunggu</b>
+        <div class="stats">
+          <div><span>Estimasi tunggu</span><b id="wait"></b></div>
+          <div><span>Dilayani</span><b id="serving"></b></div>
+        </div>
+        <p class="mute"><span id="advice"></span> Diperbarui <span id="upd"></span>.</p>
+      </section>
+      <section class="card" id="tiket"><h2>Nomor antreanmu</h2><div id="tbox"></div></section>
+    </div>
+    <section class="card">
+      <h2>Waktu kunjungan terbaik</h2>
+      <p class="sub" id="slotsub"></p>
+      <div id="slots"></div>
+      <p class="mute" id="slotmsg" role="status"></p>
+    </section>
+    <details class="card">
+      <summary>Atur deadline</summary>
+      <div class="fields">
+        <div><label for="dl">Jam deadline</label><input id="dl" type="time" value="13:00"></div>
+        <div><label for="tr">Perjalanan (menit)</label><input id="tr" type="number" min="0" value="10" inputmode="numeric"></div>
+      </div>
+      <div class="res" id="plan"></div>
+    </details>
+    <details class="card">
+      <summary>Hitung cepat biaya</summary>
+      <div class="fields">
+        <div><label for="svc">Layanan</label><select id="svc"></select></div>
+        <div><label for="pg">Jumlah lembar</label><input id="pg" type="number" min="1" value="20" inputmode="numeric"></div>
+      </div>
+      <div class="res" id="est"></div>
+    </details>
+    <details class="card">
+      <summary>Pola keramaian</summary>
+      <p class="sub" id="bestsub"></p>
+      <div class="bars" id="bars" role="img" aria-label="Grafik keramaian per jam"></div>
+    </details>
+  </div>
+
+  <div class="view" id="pesan" hidden>
+    <ol class="steps" id="steps"><li>1. Berkas</li><li>2. Cetak</li><li>3. Konfirmasi</li><li>4. Bayar</li></ol>
+    <div id="draftset">
+      <section class="card pane" data-pane="1">
+        <h2>Unggah berkas</h2>
+        <label class="drop" id="drop" for="f-file">
+          <input class="sr" id="f-file" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png">
+          <span class="btn">Pilih berkas</span>
+          <span class="mute">PDF, Word, PPT, JPG, PNG. Maks. 5 berkas, 10 MB per berkas.</span>
+        </label>
+        <p class="err" id="uperr" role="alert"></p>
+        <ul class="files" id="flist"></ul>
+        <p class="mute" id="pghint"></p>
+        <details>
+          <summary>Checklist (<span id="chkp"></span>)</summary>
+          <div class="prog" aria-hidden="true"><div id="chkbar"></div></div>
+          <div id="chk" class="fields"></div>
+        </details>
+      </section>
+      <section class="card pane" data-pane="2" hidden>
+        <h2>Atur cetakan</h2>
+        <div class="fields">
+          <div><label for="f-svc">Jenis cetak</label><select id="f-svc"></select></div>
+          <div><label for="f-paper">Kertas</label><select id="f-paper"></select></div>
+          <div><label for="f-pages">Halaman</label><input id="f-pages" type="number" min="1" max="5000" inputmode="numeric"></div>
+          <div><label for="f-copies">Salinan</label><input id="f-copies" type="number" min="1" max="99" inputmode="numeric"></div>
+          <div><label for="f-side">Sisi</label><select id="f-side"><option value="1">Satu sisi</option><option value="2">Bolak-balik</option></select></div>
+          <div><label for="f-bind">Jilid</label><select id="f-bind"></select></div>
+        </div>
+        <details><summary>Rincian harga</summary><div id="bill"></div></details>
+      </section>
+      <section class="card pane" data-pane="3" id="o-card" hidden>
+        <h2>Konfirmasi pesanan</h2>
+        <div class="res" id="o-sum"></div>
+        <div class="fields">
+          <div><label for="o-name">Nama pemesan</label><input id="o-name" type="text" autocomplete="name" maxlength="60"></div>
+          <div><label for="o-pick">Jam datang</label><select id="o-pick"></select></div>
+        </div>
+        <label for="o-note">Catatan (opsional)</label>
+        <input id="o-note" type="text" maxlength="300" placeholder="Contoh: halaman 5-7 warna">
+        <label class="check"><input type="checkbox" id="o-ok"><span>Pesanan sudah benar. Hasil cetak yang sesuai tidak bisa dikembalikan.</span></label>
+      </section>
+      <p class="err" id="o-err" role="alert" hidden></p>
+      <div class="bar">
+        <div><b class="amt" id="bar-total"></b><span id="bar-time"></span></div>
+        <button type="button" class="ghost" id="back">Kembali</button>
+        <button type="button" id="fwd">Lanjut</button>
+        <button type="button" id="o-send">Kirim pesanan</button>
+      </div>
+    </div>
+
+    <section class="card" id="odone" hidden></section>
+
+    <section class="card" id="pay" hidden>
+      <h2>Pembayaran <span class="sim"></span></h2>
+      <div class="res" id="p-amt"></div>
+      <div id="p-form">
+        <p class="err" id="p-rej" hidden>Bukti ditolak. Unggah ulang.</p>
+        <fieldset class="plain methods">
+          <legend>Cara bayar</legend>
+          <label><input type="radio" name="pm" value="tf"><span>Transfer</span></label>
+          <label><input type="radio" name="pm" value="cash"><span>Tunai</span></label>
+        </fieldset>
+        <div class="res" id="pm-tf" hidden>
+          <div class="kv"><span>Bank (contoh)</span><b id="bk-bank"></b></div>
+          <div class="kv"><span>Rekening (contoh)</span><b><span id="bk-no"></span> <button type="button" class="ghost sm" data-copy="">Salin</button></b></div>
+          <div class="kv"><span>Atas nama</span><b id="bk-an"></b></div>
+        </div>
+        <div class="res" id="pm-cash" hidden>Bayar di kasir. Dicetak setelah pembayaran diterima.</div>
+        <div id="p-proofbox" hidden>
+          <label class="drop" id="p-drop" for="p-proof">
+            <input class="sr" id="p-proof" type="file" accept=".jpg,.jpeg,.png,.pdf">
+            <span class="btn" id="p-pick">Unggah bukti transfer</span>
+            <span class="mute">Foto atau tangkapan layar (JPG, PNG, maks. 10 MB), atau PDF maks. 1 MB.</span>
+          </label>
+          <div id="p-shown"></div>
+          <p class="mute"><a href="#" id="p-wa" target="_blank" rel="noopener">Contoh pesan WhatsApp</a></p>
+        </div>
+        <p class="err" id="p-err" role="alert" hidden></p>
+        <div class="row"><button type="button" class="wide" id="p-send">Kirim bukti</button></div>
+      </div>
+      <div id="p-state"></div>
+    </section>
+  </div>
+
+  <div class="view" id="v-info" hidden>
+    <section class="card">
+      <h2>Harga <span class="sim">Contoh</span></h2>
+      <table><tbody id="prices"></tbody></table>
+    </section>
+    <section class="card">
+      <h2>Info toko</h2>
+      <div class="kv"><span>Status</span><b id="openstat"></b></div>
+      <div class="kv"><span>Jam buka</span><b>08.00–20.00</b></div>
+      <div class="kv"><span>Pengambilan</span><b>Di kasir, sebutkan kode</b></div>
+      <div class="kv"><span>Fotokopi fisik</span><b>Datang langsung</b></div>
+      <div class="row"><a class="btn wa" id="wa-main" href="#" target="_blank" rel="noopener">Chat WhatsApp toko</a></div>
+    </section>
+      <details class="card">
+        <summary>Mode petugas (khusus demo pengujian)</summary>
+        <p class="sub">Untuk fasilitator pengujian.</p>
+        <div class="row">
+          <button type="button" id="next">Panggil nomor berikutnya</button>
+          <button type="button" class="ghost" id="walk">
+            Tambah pelanggan datang langsung
+          </button>
+          <button type="button" class="ghost" id="rush">
+            Ramai
+          </button>
+          <button type="button" class="ghost" id="reset">Reset demo</button>
+        </div>
+        <label for="avg"
+          >Rata-rata waktu layanan per orang: <b id="avgv"></b> menit</label
+        >
+        <input id="avg" type="range" min="1" max="10" value="4" />
+
+        <h3 class="oh">Pesanan online</h3>
+        <p class="sub" id="ofc-info" style="margin-bottom: 8px"></p>
+        <div id="ofc-proof"></div>
+        <div class="row" style="margin-top: 0">
+          <button type="button" id="o-paid">Konfirmasi pembayaran diterima</button>
+          <button type="button" class="ghost" id="o-rej">Tolak bukti bayar</button>
+          <button type="button" class="ghost" id="o-ready">Tandai siap diambil</button>
+        </div>
+      </details>
+  </div>
+</main>
+<footer>© 2026 PRINTPULSE. Fotokopi Fajar Putra. All Rights Reserved.</footer>
+<script src="script.js"></script>
+</body>
+</html>
